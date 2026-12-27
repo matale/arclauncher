@@ -4,7 +4,6 @@ import 'package:arclauncher/widgets/app_bar_focus_ring.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/mockito.dart';
 import 'package:provider/provider.dart';
 
 import '../mocks.mocks.dart';
@@ -13,49 +12,36 @@ void main() {
   group('AppBarFocusRingPainter', () {
     test('shouldRepaint returns true when properties differ', () {
       const p1 = AppBarFocusRingPainter(
-        accentColor: Colors.blue,
         isFocused: false,
         isHovered: false,
         isPressed: false,
         progress: 1.0,
       );
       const p2 = AppBarFocusRingPainter(
-        accentColor: Colors.blue,
         isFocused: false,
         isHovered: false,
         isPressed: false,
         progress: 1.0,
       );
       const pFocused = AppBarFocusRingPainter(
-        accentColor: Colors.blue,
         isFocused: true,
         isHovered: false,
         isPressed: false,
         progress: 1.0,
       );
       const pHovered = AppBarFocusRingPainter(
-        accentColor: Colors.blue,
         isFocused: false,
         isHovered: true,
         isPressed: false,
         progress: 1.0,
       );
       const pPressed = AppBarFocusRingPainter(
-        accentColor: Colors.blue,
         isFocused: false,
         isHovered: false,
         isPressed: true,
         progress: 1.0,
       );
-      const pDifferentColor = AppBarFocusRingPainter(
-        accentColor: Colors.red,
-        isFocused: false,
-        isHovered: false,
-        isPressed: false,
-        progress: 1.0,
-      );
       const pDifferentProgress = AppBarFocusRingPainter(
-        accentColor: Colors.blue,
         isFocused: false,
         isHovered: false,
         isPressed: false,
@@ -66,7 +52,6 @@ void main() {
       expect(p1.shouldRepaint(pFocused), isTrue);
       expect(p1.shouldRepaint(pHovered), isTrue);
       expect(p1.shouldRepaint(pPressed), isTrue);
-      expect(p1.shouldRepaint(pDifferentColor), isTrue);
       expect(p1.shouldRepaint(pDifferentProgress), isTrue);
     });
 
@@ -84,7 +69,6 @@ void main() {
                 child: CustomPaint(
                   size: const Size(40, 32),
                   painter: AppBarFocusRingPainter(
-                    accentColor: Colors.blue,
                     isFocused: state.focused,
                     isHovered: state.hovered,
                     isPressed: state.pressed,
@@ -107,7 +91,6 @@ void main() {
               child: CustomPaint(
                 size: Size.zero,
                 painter: AppBarFocusRingPainter(
-                  accentColor: Colors.blue,
                   isFocused: true,
                   isHovered: false,
                   isPressed: false,
@@ -129,7 +112,6 @@ void main() {
     setUp(() {
       settingsService = MockSettingsService();
       launcherState = LauncherState();
-      when(settingsService.accentColorHex).thenReturn('6750A4');
     });
 
     Widget createTestWidget({required VoidCallback onPressed, FocusNode? focusNode}) {

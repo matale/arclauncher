@@ -32,7 +32,7 @@ If you'd like early access to new features and want to help test upcoming releas
 ### Interface & Navigation
 - **Grid Layout** - Clean smart TV app grid with configurable row and column sizing.
 - **Watch Next** - Continue watching shows directly from a top-row carousel.
-- **Remote Navigation** - High-visibility double-border focus indicators with smooth D-pad navigation.
+- **Remote Navigation** - High-visibility black and white striped focus borders with smooth D-pad navigation.
 - **Custom Categories** - Group apps into favorites or custom sections; reorder categories with Left/Right keys.
 - **Quick Status Bar** - Displays time, daily data usage, and a shortcut to system Wi-Fi settings.
 - **Auto-Hide Status Bar** - Hides the status bar when scrolling into the app grid to maximize screen space.

@@ -36,8 +36,6 @@ class FocusBorderThicknessPage extends StatelessWidget {
     return Consumer<SettingsService>(
       builder: (context, service, _) {
         final currentThickness = service.focusBorderThickness;
-        final accentColorHex = service.accentColorHex;
-        final accentColor = Color(int.parse('FF$accentColorHex', radix: 16));
 
         return Column(
           children: [
@@ -84,7 +82,6 @@ class FocusBorderThicknessPage extends StatelessWidget {
                         foregroundPainter: AppCardContourPainter(
                           radius: 12.0,
                           strokeWidth: currentThickness,
-                          accentColor: accentColor,
                           alpha: 1.0,
                         ),
                       ),

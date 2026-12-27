@@ -94,8 +94,6 @@ class _AppCardState extends State<AppCard> with SingleTickerProviderStateMixin {
   bool _isTraditionalHighlightMode = false;
   bool _isHighlightAnimating = false;
   bool _animationEnabled = false;
-  String? _accentColorHex;
-  Color _accentColor = const Color(0xFF000000);
   DateTime? _lastMoveAt;
   DateTime? _lastEnsureVisibleAt;
   late FocusNode _focusNode;
@@ -179,13 +177,9 @@ class _AppCardState extends State<AppCard> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final bool showAppNames = context.select<SettingsService, bool>((s) => s.showAppNamesBelowIcons);
-    final (bool animationEnabled, String accentColorHex, bool showFocusBorders, double borderThickness) = context.select<SettingsService, (bool, String, bool, double)>(
-      (s) => (s.appHighlightAnimationEnabled, s.accentColorHex, s.showFocusBorders, s.focusBorderThickness),
+    final (bool animationEnabled, bool showFocusBorders, double borderThickness) = context.select<SettingsService, (bool, bool, double)>(
+      (s) => (s.appHighlightAnimationEnabled, s.showFocusBorders, s.focusBorderThickness),
     );
-    if (accentColorHex != _accentColorHex) {
-      _accentColorHex = accentColorHex;
-      _accentColor = Color(int.parse('FF$accentColorHex', radix: 16));
-    }
     if (animationEnabled != _animationEnabled) {
       _animationEnabled = animationEnabled;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -259,7 +253,6 @@ class _AppCardState extends State<AppCard> with SingleTickerProviderStateMixin {
                                     builder: (context, _) {
                                       final alpha = 0.65 + (_animation.value * 0.35);
                                       return _HighlightOutline(
-                                        accentColor: _accentColor,
                                         alpha: alpha,
                                         strokeWidth: borderThickness,
                                       );
@@ -271,7 +264,6 @@ class _AppCardState extends State<AppCard> with SingleTickerProviderStateMixin {
                               IgnorePointer(
                                 child: RepaintBoundary(
                                   child: _HighlightOutline(
-                                    accentColor: _accentColor,
                                     isMoving: _moving,
                                     strokeWidth: borderThickness,
                                   ),
@@ -634,13 +626,11 @@ class _AppNameLabel extends StatelessWidget {
 }
 
 class _HighlightOutline extends StatelessWidget {
-  final Color accentColor;
   final double alpha;
   final bool isMoving;
   final double strokeWidth;
 
   const _HighlightOutline({
-    required this.accentColor,
     this.alpha = 1.0,
     this.isMoving = false,
     this.strokeWidth = 1.5,
@@ -652,9 +642,7 @@ class _HighlightOutline extends StatelessWidget {
       foregroundPainter: AppCardContourPainter(
         radius: 12.0,
         strokeWidth: isMoving ? max(2.0, strokeWidth + 0.5) : strokeWidth,
-        accentColor: accentColor,
         alpha: alpha,
-        isMoving: isMoving,
       ),
       child: const SizedBox.expand(),
     );

@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:arclauncher/widgets/app_card_contour_painter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,78 +7,51 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('AppCardContourPainter', () {
     test('shouldRepaint returns true when properties differ', () {
-      const painter1 = AppCardContourPainter(accentColor: Colors.blue);
-      const painter2 = AppCardContourPainter(accentColor: Colors.blue);
-      const painterDifferentColor = AppCardContourPainter(accentColor: Colors.red);
-      const painterDifferentAlpha = AppCardContourPainter(accentColor: Colors.blue, alpha: 0.5);
-      const painterDifferentMoving = AppCardContourPainter(accentColor: Colors.blue, isMoving: true);
+      const painter = AppCardContourPainter();
 
-      expect(painter1.shouldRepaint(painter2), isFalse);
-      expect(painter1.shouldRepaint(painterDifferentColor), isTrue);
-      expect(painter1.shouldRepaint(painterDifferentAlpha), isTrue);
-      expect(painter1.shouldRepaint(painterDifferentMoving), isTrue);
+      expect(painter.shouldRepaint(const AppCardContourPainter()), isFalse);
+      expect(painter.shouldRepaint(const AppCardContourPainter(alpha: 0.5)), isTrue);
+      expect(painter.shouldRepaint(const AppCardContourPainter(radius: 8.0)), isTrue);
+      expect(painter.shouldRepaint(const AppCardContourPainter(strokeWidth: 3.0)), isTrue);
     });
 
-    testWidgets('paints normal focused specular sheen without error', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: CustomPaint(
-                size: const Size(200, 120),
-                foregroundPainter: const AppCardContourPainter(
-                  radius: 12.0,
-                  strokeWidth: 1.0,
-                  accentColor: Colors.amber,
-                ),
-                child: Container(
-                  width: 200,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(12.0),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
+    for (final (name, background) in [
+      ('white', Colors.white),
+      ('black', Colors.black),
+      ('grey', Colors.grey),
+    ]) {
+      test('stands out along every edge of a $name card', () async {
+        const width = 200, height = 120;
+        final recorder = ui.PictureRecorder();
+        final canvas = Canvas(recorder)..drawColor(background, BlendMode.src);
+        const AppCardContourPainter(strokeWidth: 2.0).paint(canvas, Size(width.toDouble(), height.toDouble()));
+        final image = await recorder.endRecording().toImage(width, height);
+        final pixels = (await image.toByteData())!;
 
-      expect(find.byType(CustomPaint), findsWidgets);
-      await tester.pumpAndSettle();
-    });
+        double contrastAt(int x, int y) {
+          final offset = (y * width + x) * 4;
+          final pixel = Color.fromARGB(
+            255,
+            pixels.getUint8(offset),
+            pixels.getUint8(offset + 1),
+            pixels.getUint8(offset + 2),
+          );
+          return (pixel.computeLuminance() - background.computeLuminance()).abs();
+        }
 
-    testWidgets('paints moving state without error', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: CustomPaint(
-                size: const Size(200, 120),
-                foregroundPainter: const AppCardContourPainter(
-                  radius: 12.0,
-                  strokeWidth: 2.0,
-                  accentColor: Colors.blue,
-                  isMoving: true,
-                ),
-                child: Container(
-                  width: 200,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(12.0),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-
-      expect(find.byType(CustomPaint), findsWidgets);
-      await tester.pumpAndSettle();
-    });
+        // Straight parts only, where the outermost pixels belong to the border.
+        final edges = {
+          'top': [for (var x = 12; x < width - 12; x++) contrastAt(x, 0)],
+          'bottom': [for (var x = 12; x < width - 12; x++) contrastAt(x, height - 1)],
+          'left': [for (var y = 12; y < height - 12; y++) contrastAt(0, y)],
+          'right': [for (var y = 12; y < height - 12; y++) contrastAt(width - 1, y)],
+        };
+        edges.forEach((edge, contrasts) {
+          final visible = contrasts.where((contrast) => contrast > 0.25).length;
+          expect(visible / contrasts.length, greaterThan(0.35), reason: edge);
+        });
+      });
+    }
 
     testWidgets('handles empty or zero-stroke size gracefully', (tester) async {
       await tester.pumpWidget(
@@ -85,11 +60,7 @@ void main() {
             body: Center(
               child: CustomPaint(
                 size: Size.zero,
-                foregroundPainter: AppCardContourPainter(
-                  radius: 12.0,
-                  strokeWidth: 0.0,
-                  accentColor: Colors.blue,
-                ),
+                foregroundPainter: AppCardContourPainter(strokeWidth: 0.0),
               ),
             ),
           ),

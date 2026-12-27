@@ -21,7 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/launcher_state.dart';
-import '../providers/settings_service.dart';
+import 'striped_border.dart';
 
 /// A focusable and hoverable capsule control for the top bar (Settings, Network, etc.),
 /// ported from the native Arc TV design (`LauncherAppBar.kt` FocusRing).
@@ -30,8 +30,8 @@ import '../providers/settings_service.dart';
 /// - Capsule/stadium shape (`RoundedCornerShape(percent = 50)`).
 /// - Scale animation: 1.0 (rest) -> 1.08 (hover/focus) -> 0.92 (pressed) over 150ms.
 /// - Translucent background: Transparent -> White @ 0.16 (hover) -> White @ 0.22 (focus) -> White @ 0.28 (pressed).
-/// - Specular hairline gradient contour:
-///   - Focused (1.0dp): White @ 0.65 -> Accent @ 0.50 -> White @ 0.35.
+/// - Contour:
+///   - Focused (1.5dp): black and white stripes, visible on any wallpaper.
 ///   - Hovered (0.75dp): White @ 0.35 -> White @ 0.15.
 ///   - Pressed (0.75dp): White @ 0.45 -> White @ 0.25.
 /// - Performance: pure vector drawing without offscreen blur filters or layers.
@@ -62,9 +62,6 @@ class _AppBarFocusRingState extends State<AppBarFocusRing> {
 
   @override
   Widget build(BuildContext context) {
-    final accentColorHex = context.select<SettingsService, String>((s) => s.accentColorHex);
-    final accentColor = Color(int.parse('FF$accentColorHex', radix: 16));
-
     final isHighlighted = _isFocused || _isHovered;
     final targetScale = _isPressed ? 0.92 : (isHighlighted ? 1.08 : 1.0);
     final targetProgress = isHighlighted || _isPressed ? 1.0 : 0.0;
@@ -115,7 +112,6 @@ class _AppBarFocusRingState extends State<AppBarFocusRing> {
                 builder: (context, progress, child) {
                   return CustomPaint(
                     painter: AppBarFocusRingPainter(
-                      accentColor: accentColor,
                       isFocused: _isFocused,
                       isHovered: _isHovered,
                       isPressed: _isPressed,
@@ -137,16 +133,14 @@ class _AppBarFocusRingState extends State<AppBarFocusRing> {
   }
 }
 
-/// Paints the capsule background tint and specular hairline gradient contour.
+/// Paints the capsule background tint and contour.
 class AppBarFocusRingPainter extends CustomPainter {
-  final Color accentColor;
   final bool isFocused;
   final bool isHovered;
   final bool isPressed;
   final double progress;
 
   const AppBarFocusRingPainter({
-    required this.accentColor,
     required this.isFocused,
     required this.isHovered,
     required this.isPressed,
@@ -157,7 +151,7 @@ class AppBarFocusRingPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty || progress <= 0.0) return;
 
-    final double strokeWidth = isFocused ? 1.0 : 0.75;
+    final double strokeWidth = isFocused ? 1.5 : 0.75;
     final double halfStroke = strokeWidth / 2.0;
     final double radius = min(size.width, size.height) / 2.0;
 
@@ -187,20 +181,14 @@ class AppBarFocusRingPainter extends CustomPainter {
       ..color = Colors.white.withValues(alpha: (baseBgAlpha * progress).clamp(0.0, 1.0));
     canvas.drawRRect(rrect, bgPaint);
 
-    // 2. Specular hairline gradient contour
-    final Gradient borderGradient;
+    // 2. Contour
     if (isFocused) {
-      borderGradient = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        stops: const [0.0, 0.5, 1.0],
-        colors: [
-          Colors.white.withValues(alpha: (0.65 * progress).clamp(0.0, 1.0)),
-          accentColor.withValues(alpha: (0.50 * progress).clamp(0.0, 1.0)),
-          Colors.white.withValues(alpha: (0.35 * progress).clamp(0.0, 1.0)),
-        ],
-      );
-    } else if (isPressed) {
+      paintStripedRRect(canvas, rrect, strokeWidth: strokeWidth, stripeLength: 5.0, alpha: progress);
+      return;
+    }
+
+    final Gradient borderGradient;
+    if (isPressed) {
       borderGradient = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
@@ -231,7 +219,6 @@ class AppBarFocusRingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant AppBarFocusRingPainter oldDelegate) =>
-      oldDelegate.accentColor != accentColor ||
       oldDelegate.isFocused != isFocused ||
       oldDelegate.isHovered != isHovered ||
       oldDelegate.isPressed != isPressed ||

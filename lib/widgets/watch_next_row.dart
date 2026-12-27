@@ -504,7 +504,6 @@ class _WatchNextCardState extends State<_WatchNextCard> {
                               foregroundPainter: AppCardContourPainter(
                                 radius: 8,
                                 strokeWidth: borderThickness,
-                                accentColor: Theme.of(context).colorScheme.primary,
                               ),
                               child: const SizedBox.expand(),
                             ),
