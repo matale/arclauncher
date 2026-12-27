@@ -37,6 +37,10 @@ import 'flauncher_app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Flutter does not count key presses from Android's virtual keyboard device as
+  // keyboard input, which can include remote apps and HDMI-CEC remotes. Always show
+  // the focus highlight, or the selected app would not be marked for them.
+  FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
   initializeDateFormatting();
 
   final sharedPreferences = await SharedPreferences.getInstance();
