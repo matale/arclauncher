@@ -254,19 +254,21 @@ void main() {
       });
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 
+      final pluginFile = File("./wallpaper_plugin");
+      addTearDown(() {
+        if (pluginFile.existsSync()) pluginFile.deleteSync();
+      });
+
       final settingsService = _createSettingsService(wallpaperProviderUuid: 'plugin-uuid');
       final wallpaperService = WallpaperService(settingsService);
       await untilCalled(pathProviderPlatform.getApplicationDocumentsPath());
 
-      final pluginFile = File("./wallpaper_plugin");
+      // The file exists before its content is written; the wallpaper is only set afterwards.
       var waited = 0;
-      while (!pluginFile.existsSync() && waited < 5000) {
+      while (wallpaperService.wallpaper == null && waited < 5000) {
         await Future.delayed(const Duration(milliseconds: 20));
         waited += 20;
       }
-      addTearDown(() {
-        if (pluginFile.existsSync()) pluginFile.deleteSync();
-      });
 
       expect(pluginFile.existsSync(), isTrue);
       expect(await pluginFile.readAsBytes(), [0x05, 0x06]);
