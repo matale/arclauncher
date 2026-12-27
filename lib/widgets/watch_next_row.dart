@@ -526,10 +526,14 @@ class _WatchNextCardState extends State<_WatchNextCard> {
       return Image.memory(
         posterData,
         fit: BoxFit.cover,
+        // Tall posters lose much of their height. Keep more of the top, where faces
+        // usually are. Wide images are cropped at the sides and stay centered.
+        alignment: const Alignment(0, -0.7),
         width: _kWatchNextItemWidth,
         height: _kWatchNextItemHeight,
-        cacheWidth: _kWatchNextItemWidth.toInt(),
-        cacheHeight: _kWatchNextItemHeight.toInt(),
+        // Only limit the width: setting both would squash the poster to the card's
+        // shape while decoding, before BoxFit.cover can crop it.
+        cacheWidth: (_kWatchNextItemWidth * MediaQuery.devicePixelRatioOf(context)).round(),
         filterQuality: FilterQuality.low,
       );
     }

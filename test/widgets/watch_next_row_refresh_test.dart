@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:arclauncher/l10n/app_localizations.dart';
 import 'package:arclauncher/models/watch_next_item.dart';
@@ -29,8 +30,20 @@ class _LoadingWatchNextService extends TestWatchNextService {
 }
 
 class _PosterWatchNextService extends TestWatchNextService {
+  _PosterWatchNextService([Uint8List? poster]) : poster = poster ?? kTransparentImage;
+
+  final Uint8List poster;
+
   @override
-  Uint8List? getCachedPoster(String? uri) => kTransparentImage;
+  Uint8List? getCachedPoster(String? uri) => poster;
+}
+
+Future<Uint8List> _createPoster(int width, int height) async {
+  final recorder = ui.PictureRecorder();
+  Canvas(recorder).drawColor(Colors.blue, BlendMode.src);
+  final image = await recorder.endRecording().toImage(width, height);
+  final data = await image.toByteData(format: ui.ImageByteFormat.png);
+  return data!.buffer.asUint8List();
 }
 
 void main() {
@@ -90,6 +103,43 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+  }
+
+  for (final (width, height) in [(1200, 1800), (1600, 1600), (1920, 1080), (2400, 800), (200, 300)]) {
+    testWidgets('a ${width}x$height poster fills the card without being stretched', (tester) async {
+      final settings = MockSettingsService();
+      when(settings.showWatchNextSection).thenReturn(true);
+      when(settings.watchNextBigPictureMode).thenReturn(false);
+      when(settings.showFocusBorders).thenReturn(true);
+      when(settings.focusBorderThickness).thenReturn(1.5);
+      when(settings.appKeyClickEnabled).thenReturn(false);
+      final poster = (await tester.runAsync(() => _createPoster(width, height)))!;
+      final service = _PosterWatchNextService(poster)..testItems = [WatchNextItem(id: 1, title: 'One')];
+
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<SettingsService>.value(value: settings),
+            ChangeNotifierProvider<WatchNextService>.value(value: service),
+            ChangeNotifierProvider<AppsService>(create: (_) => TestAppsService()),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(body: WatchNextRow(isFirstSection: true)),
+          ),
+        ),
+      );
+      final image = find.byType(Image);
+      await tester.runAsync(() => precacheImage(tester.widget<Image>(image).image, tester.element(image)));
+      await tester.pumpAndSettle();
+
+      final raw = tester.widget<RawImage>(find.descendant(of: image, matching: find.byType(RawImage)));
+      expect(raw.image!.width / raw.image!.height, closeTo(width / height, 0.01));
+      expect(raw.fit, BoxFit.cover);
+      expect(raw.alignment, const Alignment(0, -0.7));
+      expect(tester.getRect(image), tester.getRect(find.byType(Card)));
+    });
   }
 
   testWidgets('refresh keeps focus on the Watch Next card', (tester) async {
