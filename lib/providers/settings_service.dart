@@ -385,6 +385,27 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Upcoming tasks from a Cope Tasks server, shown above Watch Next.
+  bool get showTasksSection => _sharedPreferences.getBool("show_tasks_section") ?? false;
+
+  Future<void> setShowTasksSection(bool value) async {
+    return set("show_tasks_section", value);
+  }
+
+  String get tasksServerUrl => _sharedPreferences.getString("tasks_server_url") ?? "";
+
+  Future<void> setTasksServerUrl(String url) async {
+    await _sharedPreferences.setString("tasks_server_url", url.trim());
+    notifyListeners();
+  }
+
+  String get tasksApiKey => _sharedPreferences.getString("tasks_api_key") ?? "";
+
+  Future<void> setTasksApiKey(String key) async {
+    await _sharedPreferences.setString("tasks_api_key", key.trim());
+    notifyListeners();
+  }
+
   /// The slideshow only runs with an access key.
   bool get unsplashSlideshowEnabled =>
       unsplashAccessKey.isNotEmpty && (_sharedPreferences.getBool("unsplash_slideshow_enabled") ?? false);

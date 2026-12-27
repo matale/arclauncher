@@ -26,6 +26,7 @@ import 'package:arclauncher/providers/launcher_state.dart';
 import 'package:arclauncher/providers/network_service.dart';
 import 'package:arclauncher/providers/settings_service.dart';
 import 'package:arclauncher/providers/brightness_service.dart';
+import 'package:arclauncher/providers/upcoming_tasks_service.dart';
 import 'package:arclauncher/providers/wallpaper_service.dart';
 import 'package:arclauncher/providers/watch_next_service.dart';
 import 'package:flutter/material.dart';
@@ -74,6 +75,10 @@ Future<void> main() async {
               final settingsService = Provider.of<SettingsService>(context, listen: false);
               return WatchNextService(fLauncherChannel, settingsService: settingsService);
             },
+            lazy: false
+        ),
+        ChangeNotifierProvider(
+            create: (context) => UpcomingTasksService(Provider.of<SettingsService>(context, listen: false)),
             lazy: false
         ),
       ],

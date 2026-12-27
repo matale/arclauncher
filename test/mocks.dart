@@ -22,6 +22,7 @@ import 'package:arclauncher/database.dart';
 import 'package:arclauncher/flauncher_channel.dart';
 import 'package:arclauncher/providers/apps_service.dart';
 import 'package:arclauncher/providers/settings_service.dart';
+import 'package:arclauncher/providers/upcoming_tasks_service.dart';
 import 'package:arclauncher/providers/wallpaper_service.dart';
 import 'package:arclauncher/providers/watch_next_service.dart';
 import 'package:flutter/cupertino.dart';
@@ -40,6 +41,7 @@ export 'package:arclauncher/models/category.dart';
   MockSpec<AppsService>(),
   MockSpec<SettingsService>(),
   MockSpec<WatchNextService>(),
+  MockSpec<UpcomingTasksService>(),
   MockSpec<ImagePicker>(),
   MockSpec<FLauncherDatabase>(unsupportedMembers: {#alias}),
   MockSpec<ImageProvider>(unsupportedMembers: {#alias}),

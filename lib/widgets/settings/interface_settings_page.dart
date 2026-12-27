@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:arclauncher/l10n/app_localizations.dart';
 import 'focusable_settings_tile.dart';
 import 'launcher_sections_panel_page.dart';
+import 'tasks_panel_page.dart';
 import 'watch_next_panel_page.dart';
 import 'wallpaper_panel_page.dart';
 import 'status_bar_panel_page.dart';
@@ -50,6 +51,12 @@ class InterfaceSettingsPage extends StatelessWidget {
                   leading: const Icon(Icons.category),
                   title: Text(localizations.launcherSections, style: Theme.of(context).textTheme.bodyMedium),
                   onPressed: () => Navigator.of(context).pushNamed(LauncherSectionsPanelPage.routeName),
+                ),
+                FocusableSettingsTile(
+                  showChevron: true,
+                  leading: const Icon(Icons.task_alt),
+                  title: Text(localizations.tasksSectionTitle, style: Theme.of(context).textTheme.bodyMedium),
+                  onPressed: () => Navigator.of(context).pushNamed(TasksPanelPage.routeName),
                 ),
                 FocusableSettingsTile(
                   showChevron: true,

@@ -32,6 +32,7 @@ If you'd like early access to new features and want to help test upcoming releas
 ### Interface & Navigation
 - **Grid Layout** - Clean smart TV app grid with configurable row and column sizing.
 - **Watch Next** - Continue watching shows directly from a top-row carousel.
+- **Upcoming Tasks** - Show what is due from your own [Cope Tasks server](#upcoming-tasks) above Watch Next.
 - **Remote Navigation** - High-visibility black and white striped focus borders with smooth D-pad navigation.
 - **Custom Categories** - Group apps into favorites or custom sections; reorder categories with Left/Right keys.
 - **Quick Status Bar** - Displays time, daily data usage, and a shortcut to system Wi-Fi settings.
@@ -47,7 +48,6 @@ If you'd like early access to new features and want to help test upcoming releas
 
 ### System & Tools
 - **No Ads & No Tracking** - Completely open source with zero sponsored content or ads.
-- **In-App Updater** - Check for new releases and read changelogs directly inside the app.
 - **Sideloaded App Support** - Displays and launches non-TV Android apps without extra workarounds.
 - **Brightness Scheduler (Experimental)** - Automatically adjust brightness based on time (requires ADB `WRITE_SETTINGS` permission).
 
@@ -91,6 +91,23 @@ If you'd like early access to new features and want to help test upcoming releas
     <td><img src="docs/images/watch_next.png" width="100%" alt="Watch next section"/></td>
   </tr>
 </table>
+
+## Upcoming tasks
+
+Arc Launcher can show the open tasks from a Cope Tasks server above Watch Next: overdue ones first, then those due today and in the next six days. It only displays them.
+
+1. In the Cope Tasks repository, create a read-only key. It is shown once:
+   ```bash
+   node backend/admin/cope-admin.mjs --project <dev|prod> create-key --user <uid> --label "TV launcher" --scope read --no-qr
+   ```
+2. On the TV, open **Settings > Interface > Tasks**, then enter the server address (such as `my-project.web.app`) and the key, and turn on the section.
+
+The key is too long to type comfortably with a remote. With ADB connected, open the key field on the TV and send it from PowerShell, which keeps it out of the command history:
+```powershell
+$key = Read-Host "API key"; adb shell input text $key
+```
+
+The key is stored unencrypted in the app's settings, like the Unsplash key, and is included in Android backups. Use a `read` key: it can read all your tasks but not change them, and you can revoke it with `cope-admin revoke-key`.
 
 ## Set Arc Launcher as default launcher
 

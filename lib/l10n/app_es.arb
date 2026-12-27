@@ -110,44 +110,6 @@
     "showCategoryTitles": "Mostrar títulos de categorías",
     "sort": "Orden",
     "systemSettings": "Ajustes del sistema",
-    "updateCheck": "Buscar actualizaciones",
-    "updateNoUpdateTitle": "No hay actualizaciones",
-    "updateNoUpdateBody": "Ya tienes la última versión ({currentVersion}).",
-    "@updateNoUpdateBody": {
-        "placeholders": {
-            "currentVersion": {
-                "type": "String"
-            }
-        }
-    },
-    "updateAvailableTitle": "Actualización disponible",
-    "updateAvailableBody": "La versión {latestVersion} está disponible (actual: {currentVersion}).",
-    "@updateAvailableBody": {
-        "placeholders": {
-            "latestVersion": {
-                "type": "String"
-            },
-            "currentVersion": {
-                "type": "String"
-            }
-        }
-    },
-    "updateChangelog": "Novedades",
-    "updateDownloadButton": "Descargar",
-    "updateReadyToInstallTitle": "Lista para instalar",
-    "updateReadyToInstallBody": "El APK de la versión {latestVersion} ya se descargó. ¿Instalar ahora?",
-    "@updateReadyToInstallBody": {
-        "placeholders": {
-            "latestVersion": {
-                "type": "String"
-            }
-        }
-    },
-    "updateInstallButton": "Instalar",
-    "updateInstallPermissionTitle": "Se requiere permiso de instalación",
-    "updateInstallPermissionBody": "Permite que Arc Launcher instale apps desconocidas y vuelve a intentar la actualización.",
-    "updateOpenPermissionSettingsButton": "Abrir ajustes de permisos",
-    "updateErrorGeneric": "La actualización falló. Inténtalo de nuevo.",
     "textAboutDialog": "Arc Launcher es un lanzador de código abierto para Android TV, basado en LTvLauncher.\n\nCódigo fuente disponible en {repoUrl}.",
     "@textAboutDialog": {
         "placeholders": {
@@ -190,6 +152,22 @@
     "video": "Vídeo",
     "pickDayVideoWallpaper": "Elegir vídeo de día",
     "pickNightVideoWallpaper": "Elegir vídeo de noche",
+    "tasksSectionTitle": "Tareas",
+    "showTasksSection": "Mostrar sección Tareas",
+    "tasksServerAddress": "Dirección del servidor",
+    "tasksServerAddressHelp": "Dirección de tu servidor de Cope Tasks, por ejemplo my-project.web.app.",
+    "tasksApiKey": "Clave de API",
+    "tasksApiKeyHelp": "Crea una clave de solo lectura con la herramienta cope-admin (--scope read) e introdúcela aquí.",
+    "tasksRefresh": "Actualizar tareas",
+    "tasksStatusNotSetUp": "Introduce primero la dirección del servidor y la clave de API",
+    "tasksStatusInvalidAddress": "La dirección del servidor no es válida. Debe usar https.",
+    "tasksStatusOk": "Actualizado",
+    "tasksStatusKeyRejected": "El servidor ha rechazado la clave de API",
+    "tasksStatusUnreachable": "No se pudieron cargar las tareas del servidor",
+    "tasksOverdue": "Atrasada",
+    "tasksToday": "Hoy",
+    "tasksTomorrow": "Mañana",
+    "tasksMore": "+{count} más",
     "watchNextSectionTitle": "Ver después",
     "showWatchNextSection": "Mostrar sección Ver después",
     "watchNextPermissionTitle": "Se requiere permiso para Ver después",

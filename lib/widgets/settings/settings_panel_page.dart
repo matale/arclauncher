@@ -17,12 +17,9 @@
  */
 
 import 'package:arclauncher/providers/apps_service.dart';
-import 'package:arclauncher/providers/update_service.dart';
-import 'package:arclauncher/build_flags.dart';
 import 'package:arclauncher/widgets/settings/applications_panel_page.dart';
 import 'package:arclauncher/widgets/settings/flauncher_about_dialog.dart';
 import 'package:arclauncher/widgets/settings/interface_settings_page.dart';
-import 'package:arclauncher/widgets/settings/update_dialogs.dart';
 import 'package:arclauncher/widgets/settings/general_settings_page.dart';
 import 'package:arclauncher/widgets/settings/settings_theme.dart';
 import 'package:flutter/material.dart';
@@ -72,12 +69,6 @@ class SettingsPanelPage extends StatelessWidget {
                   title: Text(localizations.systemSettings, style: Theme.of(context).textTheme.bodyMedium),
                   onPressed: () => context.read<AppsService>().openSettings(),
                 ),
-                if (kEnableSelfUpdater)
-                  FocusableSettingsTile(
-                    leading: const Icon(Icons.system_update_alt),
-                    title: Text(localizations.updateCheck, style: Theme.of(context).textTheme.bodyMedium),
-                    onPressed: () => _checkForUpdates(context),
-                  ),
                 FocusableSettingsTile(
                   leading: const Icon(Icons.info_outline),
                   title: Text(localizations.aboutFlauncher, style: Theme.of(context).textTheme.bodyMedium),
@@ -91,97 +82,5 @@ class SettingsPanelPage extends StatelessWidget {
                     )))
       ])))
     ]);
-  }
-}
-
-Future<void> _checkForUpdates(BuildContext context) async {
-  if (!kEnableSelfUpdater) {
-    return;
-  }
-
-  final localizations = AppLocalizations.of(context)!;
-  final updateService = UpdateService();
-  final navigator = Navigator.of(context, rootNavigator: true);
-
-  showUpdateProgressDialog(
-    context,
-    label: localizations.updateCheck,
-  );
-
-  try {
-    final update = await updateService.checkForUpdate();
-    if (navigator.canPop()) {
-      navigator.pop();
-    }
-    if (!context.mounted) {
-      return;
-    }
-
-    if (!update.updateAvailable) {
-      await showNoUpdateDialog(
-        context,
-        localizations,
-        currentVersion: update.currentVersion,
-        changelog: update.releaseNotes,
-      );
-      return;
-    }
-
-    final download = await showUpdateAvailableDialog(
-      context,
-      localizations,
-      latestVersion: update.latestVersion,
-      currentVersion: update.currentVersion,
-      changelog: update.releaseNotes,
-    );
-
-    if (!download) {
-      return;
-    }
-
-    showUpdateProgressDialog(
-      context,
-      label: localizations.updateDownloadButton,
-    );
-
-    final downloadedApk = await updateService.downloadApk(update);
-    if (navigator.canPop()) {
-      navigator.pop();
-    }
-    if (!context.mounted) {
-      return;
-    }
-
-    final install = await showReadyToInstallDialog(
-      context,
-      localizations,
-      latestVersion: downloadedApk.version,
-    );
-
-    if (!install) {
-      return;
-    }
-
-    final installerOpened = await updateService.installApk(downloadedApk.path);
-    if (!context.mounted || installerOpened) {
-      return;
-    }
-
-    await showInstallPermissionDialog(
-      context,
-      localizations,
-      onOpenPermissionSettings: () =>
-          updateService.requestInstallUnknownAppsPermission(),
-    );
-  } catch (_) {
-    if (navigator.canPop()) {
-      navigator.pop();
-    }
-    if (!context.mounted) {
-      return;
-    }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(localizations.updateErrorGeneric)),
-    );
   }
 }

@@ -41,6 +41,7 @@ import 'package:arclauncher/widgets/settings/brightness_settings_page.dart';
 import 'package:arclauncher/widgets/settings/appearance_panel_page.dart';
 import 'package:arclauncher/widgets/settings/focus_border_thickness_page.dart';
 import 'package:arclauncher/widgets/settings/misc_panel_page.dart';
+import 'package:arclauncher/widgets/settings/tasks_panel_page.dart';
 import 'package:arclauncher/widgets/settings/watch_next_panel_page.dart';
 import 'package:arclauncher/widgets/settings/watch_next_max_items_page.dart';
 import 'package:arclauncher/widgets/settings/interface_settings_page.dart';
@@ -140,6 +141,8 @@ class _SettingsPanelState extends State<SettingsPanel> {
                       return _FastPageRoute(builder: (_) => const FocusBorderThicknessPage());
                     case MiscPanelPage.routeName:
                       return _FastPageRoute(builder: (_) => MiscPanelPage());
+                    case TasksPanelPage.routeName:
+                      return _FastPageRoute(builder: (_) => const TasksPanelPage());
                     case WatchNextPanelPage.routeName:
                       return _FastPageRoute(builder: (_) => const WatchNextPanelPage());
                     case WatchNextMaxItemsPage.routeName:

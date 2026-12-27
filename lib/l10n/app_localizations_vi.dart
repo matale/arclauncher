@@ -278,56 +278,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get systemSettings => 'Cài đặt hệ thống';
 
   @override
-  String get updateCheck => 'Kiểm tra cập nhật';
-
-  @override
-  String get updateNoUpdateTitle => 'Chưa có bản cập nhật';
-
-  @override
-  String updateNoUpdateBody(String currentVersion) {
-    return 'Bạn đang dùng phiên bản mới nhất ($currentVersion).';
-  }
-
-  @override
-  String get updateAvailableTitle => 'Có bản cập nhật';
-
-  @override
-  String updateAvailableBody(String latestVersion, String currentVersion) {
-    return 'Đã có phiên bản $latestVersion (hiện tại: $currentVersion).';
-  }
-
-  @override
-  String get updateChangelog => 'Có gì mới';
-
-  @override
-  String get updateDownloadButton => 'Tải xuống';
-
-  @override
-  String get updateReadyToInstallTitle => 'Sẵn sàng cài đặt';
-
-  @override
-  String updateReadyToInstallBody(String latestVersion) {
-    return 'Đã tải APK phiên bản $latestVersion. Bạn muốn cài đặt ngay không?';
-  }
-
-  @override
-  String get updateInstallButton => 'Cài đặt';
-
-  @override
-  String get updateInstallPermissionTitle => 'Cần quyền cài đặt ứng dụng';
-
-  @override
-  String get updateInstallPermissionBody =>
-      'Cho phép Arc Launcher cài ứng dụng không rõ nguồn gốc, rồi thử cập nhật lại.';
-
-  @override
-  String get updateOpenPermissionSettingsButton => 'Mở cài đặt quyền';
-
-  @override
-  String get updateErrorGeneric =>
-      'Không thể kiểm tra cập nhật. Vui lòng thử lại.';
-
-  @override
   String textAboutDialog(String repoUrl) {
     return 'Arc Launcher là ứng dụng màn hình chính mã nguồn mở dành cho Android TV, dựa trên LTvLauncher.\n\nMã nguồn tại $repoUrl.';
   }
@@ -440,6 +390,60 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pickNightVideoWallpaper => 'Chọn video nền ban đêm';
+
+  @override
+  String get tasksSectionTitle => 'Công việc';
+
+  @override
+  String get showTasksSection => 'Hiện mục Công việc';
+
+  @override
+  String get tasksServerAddress => 'Địa chỉ máy chủ';
+
+  @override
+  String get tasksServerAddressHelp =>
+      'Địa chỉ máy chủ Cope Tasks của bạn, ví dụ my-project.web.app.';
+
+  @override
+  String get tasksApiKey => 'Khóa API';
+
+  @override
+  String get tasksApiKeyHelp =>
+      'Tạo khóa chỉ đọc bằng công cụ cope-admin (--scope read) rồi nhập vào đây.';
+
+  @override
+  String get tasksRefresh => 'Làm mới công việc';
+
+  @override
+  String get tasksStatusNotSetUp =>
+      'Hãy nhập địa chỉ máy chủ và khóa API trước';
+
+  @override
+  String get tasksStatusInvalidAddress =>
+      'Địa chỉ máy chủ không hợp lệ. Địa chỉ phải dùng https.';
+
+  @override
+  String get tasksStatusOk => 'Đã cập nhật';
+
+  @override
+  String get tasksStatusKeyRejected => 'Máy chủ từ chối khóa API';
+
+  @override
+  String get tasksStatusUnreachable => 'Không thể tải công việc từ máy chủ';
+
+  @override
+  String get tasksOverdue => 'Quá hạn';
+
+  @override
+  String get tasksToday => 'Hôm nay';
+
+  @override
+  String get tasksTomorrow => 'Ngày mai';
+
+  @override
+  String tasksMore(int count) {
+    return '+$count nữa';
+  }
 
   @override
   String get watchNextSectionTitle => 'Xem tiếp';

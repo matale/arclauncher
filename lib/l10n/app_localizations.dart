@@ -611,90 +611,6 @@ abstract class AppLocalizations {
   /// **'System settings'**
   String get systemSettings;
 
-  /// No description provided for @updateCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Check for updates'**
-  String get updateCheck;
-
-  /// No description provided for @updateNoUpdateTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No updates available'**
-  String get updateNoUpdateTitle;
-
-  /// No description provided for @updateNoUpdateBody.
-  ///
-  /// In en, this message translates to:
-  /// **'You are already on the latest version ({currentVersion}).'**
-  String updateNoUpdateBody(String currentVersion);
-
-  /// No description provided for @updateAvailableTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Update available'**
-  String get updateAvailableTitle;
-
-  /// No description provided for @updateAvailableBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Version {latestVersion} is available (current: {currentVersion}).'**
-  String updateAvailableBody(String latestVersion, String currentVersion);
-
-  /// No description provided for @updateChangelog.
-  ///
-  /// In en, this message translates to:
-  /// **'What\'s new'**
-  String get updateChangelog;
-
-  /// No description provided for @updateDownloadButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Download'**
-  String get updateDownloadButton;
-
-  /// No description provided for @updateReadyToInstallTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to install'**
-  String get updateReadyToInstallTitle;
-
-  /// No description provided for @updateReadyToInstallBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The APK for version {latestVersion} is downloaded. Start installation now?'**
-  String updateReadyToInstallBody(String latestVersion);
-
-  /// No description provided for @updateInstallButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Install'**
-  String get updateInstallButton;
-
-  /// No description provided for @updateInstallPermissionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Installer permission required'**
-  String get updateInstallPermissionTitle;
-
-  /// No description provided for @updateInstallPermissionBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow Arc Launcher to install unknown apps, then retry the update.'**
-  String get updateInstallPermissionBody;
-
-  /// No description provided for @updateOpenPermissionSettingsButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Open permission settings'**
-  String get updateOpenPermissionSettingsButton;
-
-  /// No description provided for @updateErrorGeneric.
-  ///
-  /// In en, this message translates to:
-  /// **'Update check failed. Please try again.'**
-  String get updateErrorGeneric;
-
   /// No description provided for @textAboutDialog.
   ///
   /// In en, this message translates to:
@@ -904,6 +820,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick night video'**
   String get pickNightVideoWallpaper;
+
+  /// No description provided for @tasksSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasksSectionTitle;
+
+  /// No description provided for @showTasksSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Tasks section'**
+  String get showTasksSection;
+
+  /// No description provided for @tasksServerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get tasksServerAddress;
+
+  /// No description provided for @tasksServerAddressHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Address of your Cope Tasks server, for example my-project.web.app.'**
+  String get tasksServerAddressHelp;
+
+  /// No description provided for @tasksApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get tasksApiKey;
+
+  /// No description provided for @tasksApiKeyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a read-only key with the cope-admin tool (--scope read) and enter it here.'**
+  String get tasksApiKeyHelp;
+
+  /// No description provided for @tasksRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh tasks'**
+  String get tasksRefresh;
+
+  /// No description provided for @tasksStatusNotSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the server address and API key first'**
+  String get tasksStatusNotSetUp;
+
+  /// No description provided for @tasksStatusInvalidAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'The server address is not valid. It must use https.'**
+  String get tasksStatusInvalidAddress;
+
+  /// No description provided for @tasksStatusOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get tasksStatusOk;
+
+  /// No description provided for @tasksStatusKeyRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server rejected the API key'**
+  String get tasksStatusKeyRejected;
+
+  /// No description provided for @tasksStatusUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load tasks from the server'**
+  String get tasksStatusUnreachable;
+
+  /// No description provided for @tasksOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get tasksOverdue;
+
+  /// No description provided for @tasksToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tasksToday;
+
+  /// No description provided for @tasksTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tasksTomorrow;
+
+  /// No description provided for @tasksMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String tasksMore(int count);
 
   /// No description provided for @watchNextSectionTitle.
   ///

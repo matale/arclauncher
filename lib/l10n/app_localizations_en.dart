@@ -277,55 +277,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get systemSettings => 'System settings';
 
   @override
-  String get updateCheck => 'Check for updates';
-
-  @override
-  String get updateNoUpdateTitle => 'No updates available';
-
-  @override
-  String updateNoUpdateBody(String currentVersion) {
-    return 'You are already on the latest version ($currentVersion).';
-  }
-
-  @override
-  String get updateAvailableTitle => 'Update available';
-
-  @override
-  String updateAvailableBody(String latestVersion, String currentVersion) {
-    return 'Version $latestVersion is available (current: $currentVersion).';
-  }
-
-  @override
-  String get updateChangelog => 'What\'s new';
-
-  @override
-  String get updateDownloadButton => 'Download';
-
-  @override
-  String get updateReadyToInstallTitle => 'Ready to install';
-
-  @override
-  String updateReadyToInstallBody(String latestVersion) {
-    return 'The APK for version $latestVersion is downloaded. Start installation now?';
-  }
-
-  @override
-  String get updateInstallButton => 'Install';
-
-  @override
-  String get updateInstallPermissionTitle => 'Installer permission required';
-
-  @override
-  String get updateInstallPermissionBody =>
-      'Allow Arc Launcher to install unknown apps, then retry the update.';
-
-  @override
-  String get updateOpenPermissionSettingsButton => 'Open permission settings';
-
-  @override
-  String get updateErrorGeneric => 'Update check failed. Please try again.';
-
-  @override
   String textAboutDialog(String repoUrl) {
     return 'Arc Launcher is an open-source launcher for Android TV, based on LTvLauncher.\n\nSource code available at $repoUrl.';
   }
@@ -438,6 +389,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickNightVideoWallpaper => 'Pick night video';
+
+  @override
+  String get tasksSectionTitle => 'Tasks';
+
+  @override
+  String get showTasksSection => 'Show Tasks section';
+
+  @override
+  String get tasksServerAddress => 'Server address';
+
+  @override
+  String get tasksServerAddressHelp =>
+      'Address of your Cope Tasks server, for example my-project.web.app.';
+
+  @override
+  String get tasksApiKey => 'API key';
+
+  @override
+  String get tasksApiKeyHelp =>
+      'Create a read-only key with the cope-admin tool (--scope read) and enter it here.';
+
+  @override
+  String get tasksRefresh => 'Refresh tasks';
+
+  @override
+  String get tasksStatusNotSetUp =>
+      'Enter the server address and API key first';
+
+  @override
+  String get tasksStatusInvalidAddress =>
+      'The server address is not valid. It must use https.';
+
+  @override
+  String get tasksStatusOk => 'Up to date';
+
+  @override
+  String get tasksStatusKeyRejected => 'The server rejected the API key';
+
+  @override
+  String get tasksStatusUnreachable => 'Could not load tasks from the server';
+
+  @override
+  String get tasksOverdue => 'Overdue';
+
+  @override
+  String get tasksToday => 'Today';
+
+  @override
+  String get tasksTomorrow => 'Tomorrow';
+
+  @override
+  String tasksMore(int count) {
+    return '+$count more';
+  }
 
   @override
   String get watchNextSectionTitle => 'Watch Next';

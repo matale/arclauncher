@@ -272,54 +272,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get systemSettings => '系统设置';
 
   @override
-  String get updateCheck => '检查更新';
-
-  @override
-  String get updateNoUpdateTitle => '无可用更新';
-
-  @override
-  String updateNoUpdateBody(String currentVersion) {
-    return '您已是最新版本（$currentVersion）。';
-  }
-
-  @override
-  String get updateAvailableTitle => '有可用更新';
-
-  @override
-  String updateAvailableBody(String latestVersion, String currentVersion) {
-    return '版本 $latestVersion 已发布（当前：$currentVersion）。';
-  }
-
-  @override
-  String get updateChangelog => '更新内容';
-
-  @override
-  String get updateDownloadButton => '下载';
-
-  @override
-  String get updateReadyToInstallTitle => '准备安装';
-
-  @override
-  String updateReadyToInstallBody(String latestVersion) {
-    return '版本 $latestVersion 的 APK 已下载。现在开始安装吗？';
-  }
-
-  @override
-  String get updateInstallButton => '安装';
-
-  @override
-  String get updateInstallPermissionTitle => '需要安装权限';
-
-  @override
-  String get updateInstallPermissionBody => '允许 Arc Launcher 安装未知应用，然后重试更新。';
-
-  @override
-  String get updateOpenPermissionSettingsButton => '打开权限设置';
-
-  @override
-  String get updateErrorGeneric => '检查更新失败，请重试。';
-
-  @override
   String textAboutDialog(String repoUrl) {
     return 'Arc Launcher 是一款基于 LTvLauncher 的 Android TV 开源启动器。\n\n源代码位于 $repoUrl。';
   }
@@ -430,6 +382,57 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pickNightVideoWallpaper => '选择夜间视频';
+
+  @override
+  String get tasksSectionTitle => '任务';
+
+  @override
+  String get showTasksSection => '显示“任务”分区';
+
+  @override
+  String get tasksServerAddress => '服务器地址';
+
+  @override
+  String get tasksServerAddressHelp =>
+      'Cope Tasks 服务器的地址，例如 my-project.web.app。';
+
+  @override
+  String get tasksApiKey => 'API 密钥';
+
+  @override
+  String get tasksApiKeyHelp => '使用 cope-admin 工具创建只读密钥（--scope read），然后在此输入。';
+
+  @override
+  String get tasksRefresh => '刷新任务';
+
+  @override
+  String get tasksStatusNotSetUp => '请先输入服务器地址和 API 密钥';
+
+  @override
+  String get tasksStatusInvalidAddress => '服务器地址无效，必须使用 https。';
+
+  @override
+  String get tasksStatusOk => '已是最新';
+
+  @override
+  String get tasksStatusKeyRejected => '服务器拒绝了该 API 密钥';
+
+  @override
+  String get tasksStatusUnreachable => '无法从服务器加载任务';
+
+  @override
+  String get tasksOverdue => '已逾期';
+
+  @override
+  String get tasksToday => '今天';
+
+  @override
+  String get tasksTomorrow => '明天';
+
+  @override
+  String tasksMore(int count) {
+    return '还有 $count 项';
+  }
 
   @override
   String get watchNextSectionTitle => '继续观看';

@@ -278,56 +278,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get systemSettings => 'Sistem ayarları';
 
   @override
-  String get updateCheck => 'Güncellemeleri denetle';
-
-  @override
-  String get updateNoUpdateTitle => 'Güncelleme yok';
-
-  @override
-  String updateNoUpdateBody(String currentVersion) {
-    return 'Zaten en son sürümü ($currentVersion) kullanıyorsunuz.';
-  }
-
-  @override
-  String get updateAvailableTitle => 'Güncelleme mevcut';
-
-  @override
-  String updateAvailableBody(String latestVersion, String currentVersion) {
-    return '$latestVersion sürümü mevcut (geçerli: $currentVersion).';
-  }
-
-  @override
-  String get updateChangelog => 'Yenilikler';
-
-  @override
-  String get updateDownloadButton => 'İndir';
-
-  @override
-  String get updateReadyToInstallTitle => 'Yüklemeye hazır';
-
-  @override
-  String updateReadyToInstallBody(String latestVersion) {
-    return '$latestVersion sürümünün APK\'si indirildi. Yükleme şimdi başlatılsın mı?';
-  }
-
-  @override
-  String get updateInstallButton => 'Yükle';
-
-  @override
-  String get updateInstallPermissionTitle => 'Yükleyici izni gerekli';
-
-  @override
-  String get updateInstallPermissionBody =>
-      'Arc Launcher\'ın bilinmeyen uygulamaları yüklemesine izin verin, ardından güncellemeyi yeniden deneyin.';
-
-  @override
-  String get updateOpenPermissionSettingsButton => 'İzin ayarlarını aç';
-
-  @override
-  String get updateErrorGeneric =>
-      'Güncelleme denetimi başarısız oldu. Lütfen tekrar deneyin.';
-
-  @override
   String textAboutDialog(String repoUrl) {
     return 'Arc Launcher, LTvLauncher tabanlı, Android TV için açık kaynaklı bir başlatıcıdır.\n\nKaynak kodu $repoUrl adresinde mevcuttur.';
   }
@@ -440,6 +390,60 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pickNightVideoWallpaper => 'Gece videosunu seç';
+
+  @override
+  String get tasksSectionTitle => 'Görevler';
+
+  @override
+  String get showTasksSection => 'Görevler bölümünü göster';
+
+  @override
+  String get tasksServerAddress => 'Sunucu adresi';
+
+  @override
+  String get tasksServerAddressHelp =>
+      'Cope Tasks sunucunuzun adresi, örneğin my-project.web.app.';
+
+  @override
+  String get tasksApiKey => 'API anahtarı';
+
+  @override
+  String get tasksApiKeyHelp =>
+      'cope-admin aracıyla salt okunur bir anahtar oluşturun (--scope read) ve buraya girin.';
+
+  @override
+  String get tasksRefresh => 'Görevleri yenile';
+
+  @override
+  String get tasksStatusNotSetUp =>
+      'Önce sunucu adresini ve API anahtarını girin';
+
+  @override
+  String get tasksStatusInvalidAddress =>
+      'Sunucu adresi geçerli değil. https kullanmalıdır.';
+
+  @override
+  String get tasksStatusOk => 'Güncel';
+
+  @override
+  String get tasksStatusKeyRejected => 'Sunucu API anahtarını reddetti';
+
+  @override
+  String get tasksStatusUnreachable => 'Görevler sunucudan yüklenemedi';
+
+  @override
+  String get tasksOverdue => 'Gecikmiş';
+
+  @override
+  String get tasksToday => 'Bugün';
+
+  @override
+  String get tasksTomorrow => 'Yarın';
+
+  @override
+  String tasksMore(int count) {
+    return '+$count daha';
+  }
 
   @override
   String get watchNextSectionTitle => 'Sıradaki İzlenecek';

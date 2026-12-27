@@ -28,6 +28,7 @@ import 'package:arclauncher/flauncher_channel.dart';
 import 'package:arclauncher/providers/apps_service.dart';
 import 'package:arclauncher/providers/launcher_state.dart';
 import 'package:arclauncher/providers/settings_service.dart';
+import 'package:arclauncher/providers/upcoming_tasks_service.dart';
 import 'package:arclauncher/providers/wallpaper_service.dart';
 import 'package:arclauncher/providers/watch_next_service.dart';
 import 'package:arclauncher/widgets/app_card.dart';
@@ -37,6 +38,7 @@ import 'package:arclauncher/widgets/category_row.dart';
 import 'package:arclauncher/widgets/dock_contour_painter.dart';
 import 'package:arclauncher/widgets/launcher_alternative_view.dart';
 import 'package:arclauncher/widgets/focus_aware_app_bar.dart';
+import 'package:arclauncher/widgets/upcoming_tasks_strip.dart';
 import 'package:arclauncher/widgets/wallpaper_video_background.dart';
 import 'package:arclauncher/widgets/watch_next_row.dart';
 import 'package:flutter/material.dart';
@@ -88,6 +90,7 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       context.read<WatchNextService>().refreshPermissionAndItems();
+      context.read<UpcomingTasksService>().refresh();
     }
   }
 
@@ -294,10 +297,13 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
     final watchNextBigPicture = context.select<SettingsService, bool>((s) => s.watchNextBigPictureMode);
     final watchNextVisible = context.select<WatchNextService, bool>((s) => s.hasVisibleSection);
     final reserveWatchNextSpace = showWatchNextSection && watchNextVisible;
+    final showTasks = context.select<UpcomingTasksService, bool>((s) => s.hasTasks);
 
     if (favoriteApps.isEmpty && otherSections.isEmpty) return _emptyState(context);
 
     final watchNextSpace = watchNextBigPicture ? 385 : 410;
+    // Unlike the Watch Next row, the Big Picture hero has no space of its own at the top.
+    final tasksGap = reserveWatchNextSpace && watchNextBigPicture ? 12.0 : 0.0;
 
     return CustomScrollView(
       controller: _scrollController,
@@ -310,10 +316,19 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
                 MediaQuery.of(context).size.height -
                     MediaQuery.of(context).padding.top -
                     kToolbarHeight -
-                    (reserveWatchNextSpace ? watchNextSpace : 150),
+                    (reserveWatchNextSpace ? watchNextSpace : 150) -
+                    // Taken from the empty space, so nothing below the tasks moves.
+                    (showTasks ? kUpcomingTasksStripHeight + tasksGap : 0),
               ),
             ),
           ),
+          if (showTasks)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.only(bottom: tasksGap),
+                child: const UpcomingTasksStrip(),
+              ),
+            ),
           if (showWatchNextSection)
             SliverToBoxAdapter(
               child: RepaintBoundary(
@@ -340,7 +355,8 @@ class _FLauncherState extends State<FLauncher> with WidgetsBindingObserver {
                 ),
               ),
             ),
-        ],
+        ] else if (showTasks)
+          const SliverToBoxAdapter(child: UpcomingTasksStrip()),
         ..._buildSectionSlivers(
           otherSections,
           firstCategoryAlreadyFound: favoriteApps.isNotEmpty || reserveWatchNextSpace,

@@ -214,15 +214,6 @@ class FLauncherChannel {
     }
   }
 
-  Future<bool> installApk(String apkPath) async =>
-      await _methodChannel.invokeMethod("installApk", apkPath);
-
-  Future<String?> getPrimaryAbi() async =>
-      await _methodChannel.invokeMethod<String>("getPrimaryAbi");
-
-  Future<void> requestInstallUnknownAppsPermission() async =>
-      await _methodChannel.invokeMethod("requestInstallUnknownAppsPermission");
-
   void addAppsChangedListener(void Function(Map<String, dynamic>) listener) =>
       _appsEventChannel.receiveBroadcastStream().listen((event) {
         Map<dynamic, dynamic> eventMap = event;

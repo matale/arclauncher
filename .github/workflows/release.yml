@@ -115,7 +115,6 @@ jobs:
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
           flutter build apk --release --flavor github \
-            --dart-define=ENABLE_SELF_UPDATER=true \
             --build-number=${{ steps.meta.outputs.build_number }} \
             --build-name=${{ steps.meta.outputs.build_name }}
           mkdir -p release-apks

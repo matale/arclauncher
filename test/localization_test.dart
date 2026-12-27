@@ -69,7 +69,6 @@ void main() {
                   Text(strings.redditIntervalHours(2)),
                   Text(strings.removeFrom('Phim')),
                   Text(strings.mediaItemCount(3)),
-                  Text(strings.updateAvailableBody('1.2.0', '1.1.0')),
                 ],
               ),
             );
@@ -84,10 +83,6 @@ void main() {
     expect(find.text('2 giờ'), findsOneWidget);
     expect(find.text('Xóa khỏi Phim'), findsOneWidget);
     expect(find.text('3 mục'), findsOneWidget);
-    expect(
-      find.text('Đã có phiên bản 1.2.0 (hiện tại: 1.1.0).'),
-      findsOneWidget,
-    );
     expect(tester.takeException(), isNull);
   });
 
@@ -115,7 +110,6 @@ void main() {
                     Text(strings.redditIntervalHours(2)),
                     Text(strings.removeFrom('电影')),
                     Text(strings.mediaItemCount(3)),
-                    Text(strings.updateAvailableBody('1.2.0', '1.1.0')),
                   ],
                 ),
               );
@@ -130,7 +124,6 @@ void main() {
       expect(find.text('2 小时'), findsOneWidget);
       expect(find.text('从 电影 中移除'), findsOneWidget);
       expect(find.text('3 个项目'), findsOneWidget);
-      expect(find.text('版本 1.2.0 已发布（当前：1.1.0）。'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

@@ -23,11 +23,14 @@ import 'package:arclauncher/database.dart';
 import 'package:arclauncher/flauncher.dart';
 import 'package:arclauncher/flauncher_channel.dart';
 import 'package:arclauncher/gradients.dart';
+import 'package:arclauncher/models/upcoming_task.dart';
+import 'package:arclauncher/models/watch_next_item.dart';
 import 'package:arclauncher/l10n/app_localizations.dart';
 import 'package:arclauncher/providers/apps_service.dart';
 import 'package:arclauncher/providers/launcher_state.dart';
 import 'package:arclauncher/providers/network_service.dart';
 import 'package:arclauncher/providers/settings_service.dart';
+import 'package:arclauncher/providers/upcoming_tasks_service.dart';
 import 'package:arclauncher/providers/wallpaper_service.dart';
 import 'package:arclauncher/providers/watch_next_service.dart';
 import 'package:arclauncher/widgets/application_info_panel.dart';
@@ -36,6 +39,8 @@ import 'package:arclauncher/widgets/cached_blur_backdrop.dart';
 import 'package:arclauncher/widgets/category_row.dart';
 import 'package:arclauncher/widgets/settings/settings_panel.dart';
 import 'package:arclauncher/widgets/settings/settings_panel_page.dart';
+import 'package:arclauncher/widgets/upcoming_tasks_strip.dart';
+import 'package:arclauncher/widgets/watch_next_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -546,6 +551,78 @@ void main() {
       expect(findAppCard("me.efesser.tv1"), findsOneWidget);
     }
   });
+
+  for (final (name, showWatchNext, bigPicture) in [
+    ('the Watch Next row', true, false),
+    ('Big Picture', true, true),
+    ('no Watch Next', false, false),
+  ]) {
+    testWidgets('tasks appear above everything without moving it ($name)', (tester) async {
+      tester.view.physicalSize = const Size(1920, 1080);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(() {
+        tester.view.physicalSize = const Size(1280, 720);
+        tester.view.devicePixelRatio = 1.0;
+      });
+
+      final appsService = mkAppService();
+      when(appsService.categoriesWithApps).thenReturn([
+        CategoryWithApps(fakeCategory(name: "Favorites", order: 0), [fakeApp(packageName: "me.efesser.tv1")]),
+      ]);
+      final settingsService = mkSettingsService();
+      when(settingsService.showWatchNextSection).thenReturn(showWatchNext);
+      when(settingsService.watchNextBigPictureMode).thenReturn(bigPicture);
+      final item = WatchNextItem(id: 1, title: 'Movie');
+      final watchNextService = mkWatchNextService();
+      when(watchNextService.hasPermission).thenReturn(true);
+      when(watchNextService.hasVisibleSection).thenReturn(true);
+      when(watchNextService.items).thenReturn([item]);
+      when(watchNextService.activeHeroItem).thenReturn(item);
+
+      final dock = findAppCard("me.efesser.tv1");
+      Future<void> pump(List<UpcomingTask> tasks) {
+        final tasksService = MockUpcomingTasksService();
+        when(tasksService.tasks).thenReturn(tasks);
+        when(tasksService.hasTasks).thenReturn(tasks.isNotEmpty);
+        return _pumpWidgetWithProviders(
+            tester, mkWallpaperService(), appsService, settingsService, watchNextService, tasksService);
+      }
+
+      await pump([]);
+      expect(find.byType(UpcomingTasksStrip), findsNothing);
+      final dockBefore = tester.getRect(dock);
+
+      await tester.pumpWidget(const SizedBox());
+      await pump([UpcomingTask(id: '1', title: 'Pay rent', date: formatTaskDate(DateTime.now()))]);
+      expect(tester.takeException(), isNull);
+      expect(tester.getRect(dock), dockBefore);
+      final strip = tester.getRect(find.byType(UpcomingTasksStrip));
+      expect(strip.top, greaterThanOrEqualTo(kToolbarHeight));
+      final below = showWatchNext ? tester.getRect(find.byType(WatchNextRow)) : dockBefore;
+      expect(strip.bottom, lessThanOrEqualTo(below.top));
+
+      // The remote skips the strip.
+      for (int i = 0; i < 2 && !isSettingsIconFocused(tester); i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+        await tester.pump();
+      }
+      expect(isSettingsIconFocused(tester), isTrue);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets('refreshes tasks when the launcher resumes', (tester) async {
+    final appsService = mkAppService();
+    when(appsService.categoriesWithApps).thenReturn([]);
+    final tasksService = MockUpcomingTasksService();
+    await _pumpWidgetWithProviders(
+        tester, mkWallpaperService(), appsService, mkSettingsService(), mkWatchNextService(), tasksService);
+    verifyNever(tasksService.refresh());
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    verify(tasksService.refresh()).called(1);
+  });
 }
 
 SettingsService mkSettingsService() {
@@ -629,7 +706,7 @@ Future<void> _pumpWidgetWithProviders(
   WallpaperService wallpaperService,
   AppsService appsService,
   SettingsService settingsService,
-  [WatchNextService? watchNextService,]
+  [WatchNextService? watchNextService, UpcomingTasksService? tasksService,]
 ) async {
   try {
     final cwa = appsService.categoriesWithApps;
@@ -644,6 +721,7 @@ Future<void> _pumpWidgetWithProviders(
         ChangeNotifierProvider<AppsService>.value(value: appsService),
         ChangeNotifierProvider<SettingsService>.value(value: settingsService),
         ChangeNotifierProvider<WatchNextService>.value(value: watchNextService ?? mkWatchNextService()),
+        ChangeNotifierProvider<UpcomingTasksService>.value(value: tasksService ?? MockUpcomingTasksService()),
         ChangeNotifierProvider(create: (_) => LauncherState()),
         ChangeNotifierProvider(create: (_) => NetworkService(FLauncherChannel())),
       ],

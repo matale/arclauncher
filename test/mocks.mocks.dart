@@ -15,16 +15,18 @@ import 'package:arclauncher/flauncher_channel.dart' as _i2;
 import 'package:arclauncher/gradients.dart' as _i3;
 import 'package:arclauncher/models/app.dart' as _i18;
 import 'package:arclauncher/models/category.dart' as _i4;
+import 'package:arclauncher/models/upcoming_task.dart' as _i24;
 import 'package:arclauncher/models/watch_next_item.dart' as _i22;
 import 'package:arclauncher/providers/apps_service.dart' as _i17;
 import 'package:arclauncher/providers/settings_service.dart' as _i19;
+import 'package:arclauncher/providers/upcoming_tasks_service.dart' as _i23;
 import 'package:arclauncher/providers/wallpaper_service.dart' as _i14;
 import 'package:arclauncher/providers/watch_next_service.dart' as _i21;
 import 'package:drift/backends.dart' as _i9;
 import 'package:drift/drift.dart' as _i7;
 import 'package:drift/src/runtime/executor/stream_queries.dart' as _i10;
 import 'package:flutter/cupertino.dart' as _i12;
-import 'package:image_picker/image_picker.dart' as _i23;
+import 'package:image_picker/image_picker.dart' as _i25;
 import 'package:image_picker_platform_interface/image_picker_platform_interface.dart'
     as _i6;
 import 'package:listen/src/listen.dart' as _i16;
@@ -540,33 +542,6 @@ class MockFLauncherChannel extends _i1.Mock implements _i2.FLauncherChannel {
             returnValueForMissingStub: _i11.Future<_i13.Uint8List?>.value(),
           )
           as _i11.Future<_i13.Uint8List?>);
-
-  @override
-  _i11.Future<bool> installApk(String? apkPath) =>
-      (super.noSuchMethod(
-            Invocation.method(#installApk, [apkPath]),
-            returnValue: _i11.Future<bool>.value(false),
-            returnValueForMissingStub: _i11.Future<bool>.value(false),
-          )
-          as _i11.Future<bool>);
-
-  @override
-  _i11.Future<String?> getPrimaryAbi() =>
-      (super.noSuchMethod(
-            Invocation.method(#getPrimaryAbi, []),
-            returnValue: _i11.Future<String?>.value(),
-            returnValueForMissingStub: _i11.Future<String?>.value(),
-          )
-          as _i11.Future<String?>);
-
-  @override
-  _i11.Future<void> requestInstallUnknownAppsPermission() =>
-      (super.noSuchMethod(
-            Invocation.method(#requestInstallUnknownAppsPermission, []),
-            returnValue: _i11.Future<void>.value(),
-            returnValueForMissingStub: _i11.Future<void>.value(),
-          )
-          as _i11.Future<void>);
 
   @override
   void addAppsChangedListener(void Function(Map<String, dynamic>)? listener) =>
@@ -1786,6 +1761,45 @@ class MockSettingsService extends _i1.Mock implements _i19.SettingsService {
           as String);
 
   @override
+  bool get showTasksSection =>
+      (super.noSuchMethod(
+            Invocation.getter(#showTasksSection),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
+
+  @override
+  String get tasksServerUrl =>
+      (super.noSuchMethod(
+            Invocation.getter(#tasksServerUrl),
+            returnValue: _i20.dummyValue<String>(
+              this,
+              Invocation.getter(#tasksServerUrl),
+            ),
+            returnValueForMissingStub: _i20.dummyValue<String>(
+              this,
+              Invocation.getter(#tasksServerUrl),
+            ),
+          )
+          as String);
+
+  @override
+  String get tasksApiKey =>
+      (super.noSuchMethod(
+            Invocation.getter(#tasksApiKey),
+            returnValue: _i20.dummyValue<String>(
+              this,
+              Invocation.getter(#tasksApiKey),
+            ),
+            returnValueForMissingStub: _i20.dummyValue<String>(
+              this,
+              Invocation.getter(#tasksApiKey),
+            ),
+          )
+          as String);
+
+  @override
   bool get unsplashSlideshowEnabled =>
       (super.noSuchMethod(
             Invocation.getter(#unsplashSlideshowEnabled),
@@ -2266,6 +2280,33 @@ class MockSettingsService extends _i1.Mock implements _i19.SettingsService {
           as _i11.Future<void>);
 
   @override
+  _i11.Future<void> setShowTasksSection(bool? value) =>
+      (super.noSuchMethod(
+            Invocation.method(#setShowTasksSection, [value]),
+            returnValue: _i11.Future<void>.value(),
+            returnValueForMissingStub: _i11.Future<void>.value(),
+          )
+          as _i11.Future<void>);
+
+  @override
+  _i11.Future<void> setTasksServerUrl(String? url) =>
+      (super.noSuchMethod(
+            Invocation.method(#setTasksServerUrl, [url]),
+            returnValue: _i11.Future<void>.value(),
+            returnValueForMissingStub: _i11.Future<void>.value(),
+          )
+          as _i11.Future<void>);
+
+  @override
+  _i11.Future<void> setTasksApiKey(String? key) =>
+      (super.noSuchMethod(
+            Invocation.method(#setTasksApiKey, [key]),
+            returnValue: _i11.Future<void>.value(),
+            returnValueForMissingStub: _i11.Future<void>.value(),
+          )
+          as _i11.Future<void>);
+
+  @override
   _i11.Future<void> setUnsplashIntervalMinutes(int? minutes) =>
       (super.noSuchMethod(
             Invocation.method(#setUnsplashIntervalMinutes, [minutes]),
@@ -2627,10 +2668,85 @@ class MockWatchNextService extends _i1.Mock implements _i21.WatchNextService {
   );
 }
 
+/// A class which mocks [UpcomingTasksService].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockUpcomingTasksService extends _i1.Mock
+    implements _i23.UpcomingTasksService {
+  @override
+  List<_i24.UpcomingTask> get tasks =>
+      (super.noSuchMethod(
+            Invocation.getter(#tasks),
+            returnValue: <_i24.UpcomingTask>[],
+            returnValueForMissingStub: <_i24.UpcomingTask>[],
+          )
+          as List<_i24.UpcomingTask>);
+
+  @override
+  bool get hasTasks =>
+      (super.noSuchMethod(
+            Invocation.getter(#hasTasks),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
+
+  @override
+  _i23.UpcomingTasksStatus get status =>
+      (super.noSuchMethod(
+            Invocation.getter(#status),
+            returnValue: _i23.UpcomingTasksStatus.notSetUp,
+            returnValueForMissingStub: _i23.UpcomingTasksStatus.notSetUp,
+          )
+          as _i23.UpcomingTasksStatus);
+
+  @override
+  bool get hasListeners =>
+      (super.noSuchMethod(
+            Invocation.getter(#hasListeners),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
+
+  @override
+  void dispose() => super.noSuchMethod(
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  _i11.Future<void> refresh() =>
+      (super.noSuchMethod(
+            Invocation.method(#refresh, []),
+            returnValue: _i11.Future<void>.value(),
+            returnValueForMissingStub: _i11.Future<void>.value(),
+          )
+          as _i11.Future<void>);
+
+  @override
+  void addListener(_i16.VoidCallback? listener) => super.noSuchMethod(
+    Invocation.method(#addListener, [listener]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void removeListener(_i16.VoidCallback? listener) => super.noSuchMethod(
+    Invocation.method(#removeListener, [listener]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  void notifyListeners() => super.noSuchMethod(
+    Invocation.method(#notifyListeners, []),
+    returnValueForMissingStub: null,
+  );
+}
+
 /// A class which mocks [ImagePicker].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockImagePicker extends _i1.Mock implements _i23.ImagePicker {
+class MockImagePicker extends _i1.Mock implements _i25.ImagePicker {
   @override
   _i11.Future<_i6.XFile?> pickImage({
     required _i6.ImageSource? source,
