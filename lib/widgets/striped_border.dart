@@ -19,54 +19,67 @@
 import 'dart:math';
 import 'dart:ui';
 
-const Color _lightStripe = Color(0xFFFFFFFF);
-const Color _darkStripe = Color(0xFF000000);
+/// The number of shades from white to black, both included.
+const int _shadeCount = 17;
 
-/// The stripes of the last few outlines drawn, so that a pulsing highlight does
-/// not measure the same path again on every frame.
-final Map<(RRect, double), (Path, Path)> _stripeCache = {};
-const int _stripeCacheSize = 8;
+/// How far each piece of the outline runs into the next one, to hide the joint.
+const double _overlap = 0.2;
 
-/// Strokes [rrect] with alternating black and white stripes.
+/// The pieces of the last few outlines drawn, grouped by shade, so that a pulsing
+/// highlight does not measure the same path again on every frame.
+final Map<(RRect, double), List<Path>> _shadeCache = {};
+const int _shadeCacheSize = 8;
+
+/// Strokes [rrect] with stripes that fade from white to black and back.
 ///
-/// One of the two colors always contrasts with what is behind the outline, so a
-/// focused item stays visible whatever its icon or the wallpaper looks like.
-/// [stripeLength] is approximate: it is adjusted so that a whole number of
-/// black and white pairs fits around the outline, without a seam.
+/// Part of the outline always contrasts with what is behind it, so a focused
+/// item stays visible whatever its icon or the wallpaper looks like.
+/// [stripeLength] is the distance from the whitest to the blackest point. It is
+/// approximate: it is adjusted so that a whole number of white and black pairs
+/// fits around the outline, without a seam.
 void paintStripedRRect(
   Canvas canvas,
   RRect rrect, {
   required double strokeWidth,
-  double stripeLength = 8.0,
+  double stripeLength = 16.0,
   double alpha = 1.0,
 }) {
   final opacity = alpha.clamp(0.0, 1.0);
   if (rrect.isEmpty || strokeWidth <= 0 || opacity == 0) return;
 
-  final (lightStripes, darkStripes) = _stripesFor(rrect, stripeLength);
+  final shades = _shadesFor(rrect, stripeLength);
   final paint = Paint()
     ..style = PaintingStyle.stroke
     ..strokeWidth = strokeWidth;
 
-  canvas.drawPath(darkStripes, paint..color = _darkStripe.withValues(alpha: opacity));
-  canvas.drawPath(lightStripes, paint..color = _lightStripe.withValues(alpha: opacity));
+  for (var shade = 0; shade < _shadeCount; shade++) {
+    // Follow a cosine rather than a straight line, to ease in and out of the
+    // white and black ends.
+    final lightness = (1 + cos(pi * shade / (_shadeCount - 1))) / 2;
+    paint.color = Color.from(alpha: opacity, red: lightness, green: lightness, blue: lightness);
+    canvas.drawPath(shades[shade], paint);
+  }
 }
 
-(Path, Path) _stripesFor(RRect rrect, double stripeLength) {
+/// Cuts the outline into short pieces and groups them by shade, whitest first.
+List<Path> _shadesFor(RRect rrect, double stripeLength) {
   final key = (rrect, stripeLength);
-  final cached = _stripeCache[key];
+  final cached = _shadeCache[key];
   if (cached != null) return cached;
 
-  final light = Path();
-  final dark = Path();
+  final shades = List.generate(_shadeCount, (_) => Path());
+  const piecesPerPair = (_shadeCount - 1) * 2;
   for (final metric in (Path()..addRRect(rrect)).computeMetrics()) {
     final pairs = max(1, (metric.length / (stripeLength * 2)).round());
-    final length = metric.length / (pairs * 2);
-    for (var i = 0; i < pairs * 2; i++) {
-      (i.isEven ? light : dark).addPath(metric.extractPath(i * length, (i + 1) * length), Offset.zero);
+    final pieces = pairs * piecesPerPair;
+    final length = metric.length / pieces;
+    for (var i = 0; i < pieces; i++) {
+      final step = i % piecesPerPair;
+      final shade = min(step, piecesPerPair - step);
+      shades[shade].addPath(metric.extractPath(i * length, (i + 1) * length + _overlap), Offset.zero);
     }
   }
 
-  if (_stripeCache.length >= _stripeCacheSize) _stripeCache.remove(_stripeCache.keys.first);
-  return _stripeCache[key] = (light, dark);
+  if (_shadeCache.length >= _shadeCacheSize) _shadeCache.remove(_shadeCache.keys.first);
+  return _shadeCache[key] = shades;
 }

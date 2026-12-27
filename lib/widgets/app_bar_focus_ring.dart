@@ -31,7 +31,7 @@ import 'striped_border.dart';
 /// - Scale animation: 1.0 (rest) -> 1.08 (hover/focus) -> 0.92 (pressed) over 150ms.
 /// - Translucent background: Transparent -> White @ 0.16 (hover) -> White @ 0.22 (focus) -> White @ 0.28 (pressed).
 /// - Contour:
-///   - Focused (1.5dp): black and white stripes, visible on any wallpaper.
+///   - Focused (1.5dp): fading black and white stripes, visible on any wallpaper.
 ///   - Hovered (0.75dp): White @ 0.35 -> White @ 0.15.
 ///   - Pressed (0.75dp): White @ 0.45 -> White @ 0.25.
 /// - Performance: pure vector drawing without offscreen blur filters or layers.
@@ -183,7 +183,7 @@ class AppBarFocusRingPainter extends CustomPainter {
 
     // 2. Contour
     if (isFocused) {
-      paintStripedRRect(canvas, rrect, strokeWidth: strokeWidth, stripeLength: 5.0, alpha: progress);
+      paintStripedRRect(canvas, rrect, strokeWidth: strokeWidth, stripeLength: 10.0, alpha: progress);
       return;
     }
 

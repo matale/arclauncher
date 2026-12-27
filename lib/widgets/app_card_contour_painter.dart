@@ -19,8 +19,8 @@
 import 'package:arclauncher/widgets/striped_border.dart';
 import 'package:flutter/material.dart';
 
-/// Paints the focus border along a card's perimeter, in black and white stripes
-/// so that it stays visible on any icon or wallpaper.
+/// Paints the focus border along a card's perimeter, in fading black and white
+/// stripes so that it stays visible on any icon or wallpaper.
 class AppCardContourPainter extends CustomPainter {
   final double radius;
   final double strokeWidth;

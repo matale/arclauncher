@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:arclauncher/widgets/app_card_contour_painter.dart';
@@ -52,6 +53,21 @@ void main() {
         });
       });
     }
+
+    test('fades between black and white without hard edges', () async {
+      const width = 200, height = 120;
+      final recorder = ui.PictureRecorder();
+      const AppCardContourPainter(strokeWidth: 2.0).paint(Canvas(recorder), const Size(200, 120));
+      final image = await recorder.endRecording().toImage(width, height);
+      final pixels = (await image.toByteData())!;
+
+      final top = [for (var x = 12; x < width - 12; x++) pixels.getUint8(x * 4)];
+      final steps = [for (var i = 1; i < top.length; i++) (top[i] - top[i - 1]).abs()];
+
+      expect(top.reduce(max), greaterThan(240));
+      expect(top.reduce(min), lessThan(15));
+      expect(steps.reduce(max), lessThan(80));
+    });
 
     testWidgets('handles empty or zero-stroke size gracefully', (tester) async {
       await tester.pumpWidget(
